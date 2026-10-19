@@ -43,12 +43,14 @@
   "scripts": {
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
-    "build": "tsc -p tsconfig.cjs.json && tsc -p tsconfig.esm.json",
+    "build": "node init && tsc -p tsconfig.cjs.json && tsc -p tsconfig.esm.json",
     "typecheck": "tsc --noEmit",
     "docs": "typedoc --out docs src/index.ts --tsconfig tsconfig.json",
     "test": "jest",
-    "test:e2e": "jest --config jest.e2e.config.js"
+    "test:e2e": "jest --config jest.e2e.config.js",
+    "check:bundle": "jest --testPathPattern bundle-size"
   },
+  "sideEffects": false,
   "dependencies": {
     "@noble/ciphers": "^0.5.3",
     "@noble/curves": "^1.9.7",
